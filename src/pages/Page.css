@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+@media (max-width: 680px) {
+  .page {
+    gap: 16px;
+  }
+}
