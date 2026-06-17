@@ -19,21 +19,10 @@
 - `src/components/`: reusable shell and admin UI components.
 - `api/auth/*`, `api/_access-session.js`, `middleware.js`: optional access-code preview protection.
 
-## Ant Design Component Selection
-
-- `Layout`, `Menu`, `Breadcrumb`: app shell, side navigation, and current location.
-- `Table`, `Pagination`, `Tag`, `Tooltip`: structured management data, status, pagination, and row actions.
-- `Form`, `Input`, `Select`, `DatePicker`: query conditions and field input.
-- `InputNumber`, `Radio`, `Switch`, `Upload`: numeric, choice, binary, and attachment fields.
-- `Drawer`: contextual edit, detail, approval, and local configuration without losing the current page.
-- `Modal`, `Popconfirm`, `Result`: interruption, confirmation, submit result, unauthorized, and error states.
-- `Descriptions`, `Tabs`, `Collapse`, `Timeline`: object details, grouped information, related data, and activity.
-- `Space`, `Flex`, `Divider`, CSS Grid: spacing, toolbars, button groups, and responsive sections.
-
 ## Business Page Checklist
 
 - PRD exists under `docs/product/` and covers the module reason, users, capabilities, inputs, actions, outputs, state changes, business rules, edge cases, acceptance criteria, and pending questions.
-- Page component exists under `src/pages/` or a feature directory and follows `docs/ui-guidelines.md`.
+- Page component exists under `src/pages/` or a feature directory and follows `references/ui-guidelines.md`.
 - Navigation entry exists in `src/app/navigation.tsx`.
 - Route exists in `src/app/router.tsx`.
 - PRD mapping exists in `src/data/productDocs.ts`.
@@ -41,15 +30,9 @@
 - Header docs entry can open the current page's PRD.
 - `npm run build` passes.
 
-## Design Guardrails
+## Reference Boundaries
 
-- Use one route for one primary task.
-- Use tables for structured management data; include pagination for ordinary lists.
-- Keep business pages high-fidelity and operational: visible text should be labels, data, statuses, actions, validation, or feedback. Do not add explanatory copy for obvious list/filter/table behavior; put design and usage explanation in PRDs/docs.
-- Do not add KPI/metric cards by default. Add them only when the user needs those figures to make decisions on the current page.
-- Do not wrap primary lists in titled panels just to repeat the module name or label an obvious table.
-- Right-align numeric, amount, and ratio columns.
-- Keep action groups layered: query actions, primary business actions, tools, and dangerous actions.
-- Use `TableActions` for row actions; collapse larger sets into a more menu.
-- Keep cards and panels at 8px radius or less.
-- Avoid nested cards, decorative hero sections, large marketing copy, and one-off color palettes.
+- Use `references/ui-guidelines.md` for detailed Ant Design component selection and layout guardrails.
+- Use `references/delivery-workflow.md` for route, menu, PRD mapping, build, release, and deployment flow.
+- Use `references/prd-requirements.md` for detailed PRD output requirements.
+- Keep `README.md` and `docs/` user-facing and concise; do not copy the full runtime rules there.

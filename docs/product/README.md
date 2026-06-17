@@ -1,6 +1,6 @@
 # PRD 目录
 
-本目录用于沉淀每个菜单或模块的 PRD。PRD 面向产品、设计、开发、测试和 AI 编码工具，目标是让需求被准确理解并完成实现。
+本目录用于沉淀每个菜单或模块的 PRD。PRD 面向产品、业务评审者、设计、开发、测试和 AI 编码工具，目标是让页面范围、业务规则、交互状态和验收标准被准确理解并完成实现。
 
 ## 维护规则
 
@@ -17,6 +17,6 @@
 
 ## 配套指南
 
-- `docs/getting-started.md`：产品新人从 0 开始使用模板。
-- `docs/ui-guidelines.md`：Ant Design 组件选型和 UI 实施规范。
+- `docs/getting-started.md`：产品经理从业务目标开始使用模板。
+- `docs/ui-guidelines.md`：后台原型 UI 方向的评审摘要。
 - `docs/vercel-deployment.md`：把原型部署到 Vercel。

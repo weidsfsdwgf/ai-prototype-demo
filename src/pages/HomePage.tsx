@@ -31,69 +31,69 @@ type Capability = {
   icon: LucideIcon;
 };
 
-type TemplateAsset = {
-  name: string;
-  path: string;
-  usage: string;
-  status: "已内置" | "按需扩展";
+type StarterInput = {
+  item: string;
+  provide: string;
+  example: string;
+  status: "必填" | "可选";
 };
 
 const quickActions: QuickAction[] = [
   {
     key: "init",
-    title: "把模板变成你的项目",
-    description: "替换项目名称、短名称、品牌标识、访问页文案和首页信息。",
+    title: "明确原型目标",
+    description: "告诉我业务背景、评审对象和要验证的流程方案，其余配置我来同步。",
     buttonLabel: "复制初始化提示词",
     tag: "第一步",
     prompt:
-      "请使用本项目的 prototype-agent skill，把这个模板初始化为【项目名称】原型。请修改项目名称、短名称、品牌标识、访问页文案和首页信息，并保持 PRD 入口、导航和路由正常。完成后运行 npm run build。",
+      "请使用本项目的 prototype-agent skill，把这个模板初始化为【项目名称】原型。这个原型给【用户/评审对象】评审，主要验证【业务目标/流程方案】。如果信息不足，请先问我最少需要确认的问题；确认后请更新项目名称、访问页、首页说明、PRD 和文档入口，最后运行 npm run build。",
   },
   {
     key: "module",
-    title: "新增第一个业务模块",
-    description: "先写 PRD，再实现页面，并同步导航、路由、文档映射和目录。",
+    title: "落地业务页面",
+    description: "说清角色、任务、字段、操作和规则，我会先补 PRD，再做页面。",
     buttonLabel: "复制模块提示词",
     tag: "核心工作",
     prompt:
-      "请使用本项目的 prototype-agent skill，新增【模块名称】业务模块。模块目标是【说明为什么需要它】，使用者是【角色】，核心能力包括【能力列表】。请先按模块特点编写 PRD，再按 Ant Design UI 规范实现页面，同步导航、路由、PRD 映射和文档索引，最后运行 npm run build。",
+      "请使用本项目的 prototype-agent skill，新增【模块名称】业务模块。使用者是【角色】，他们需要完成【任务】，页面需要看到【关键信息】，可以执行【操作】，关键规则是【状态/权限/校验/审批规则】。请先整理 PRD，再做可评审页面，并在完成后运行 npm run build。",
   },
   {
     key: "check",
     title: "交付前检查",
-    description: "确认导航、路由、文档入口、UI 规范和构建结果都可用于评审。",
+    description: "检查页面、文档入口、PRD、规则口径和构建结果是否适合评审。",
     buttonLabel: "复制检查提示词",
     tag: "交付前",
     prompt:
-      "请使用本项目的 prototype-agent skill，对当前原型做发布前检查。请确认导航、路由、PRD 映射、顶部文档入口、UI 规范遵守情况和 npm run build 结果。如发现问题，请直接修复并说明修改内容。",
+      "请使用本项目的 prototype-agent skill，对当前原型做发布前检查。请确认页面是否可访问、顶部文档入口是否正确、PRD 是否同步、UI 规范是否遵守、npm run build 是否通过。如发现问题，请直接修复并说明修改内容。",
   },
 ];
 
 const capabilities: Capability[] = [
   {
     key: "prd",
-    title: "PRD 驱动",
-    description: "每个菜单都有对应需求说明，方便产品、设计、开发和测试对齐。",
+    title: "沉淀评审口径",
+    description: "把业务目标拆成角色、字段、操作、规则、状态和验收标准。",
     status: "已内置",
     icon: FileText,
   },
   {
     key: "ui",
-    title: "Ant Design 后台规范",
-    description: "表格、表单、抽屉、状态和反馈都按后台任务语义选择。",
+    title: "生成可评审页面",
+    description: "按任务语义组合表格、表单、抽屉、状态和反馈，形成后台原型。",
     status: "已内置",
     icon: Layers3,
   },
   {
     key: "docs",
-    title: "顶部文档抽屉",
-    description: "当前页面 PRD、上手指南、UI 规范和部署指南都能在应用内查看。",
+    title: "绑定页面与说明",
+    description: "让顶部文档入口能打开当前页面 PRD、规则说明、UI 规范和部署指南。",
     status: "已内置",
     icon: BookOpenText,
   },
   {
     key: "deploy",
-    title: "GitHub + Vercel",
-    description: "保留 Vite 构建、SPA 路由配置和访问码预览保护能力。",
+    title: "准备评审链接",
+    description: "检查构建结果，整理 GitHub、Vercel、访问码环境变量和可选自有域名配置。",
     status: "按项目配置",
     icon: Rocket,
   },
@@ -101,59 +101,53 @@ const capabilities: Capability[] = [
 
 const deliverySteps = [
   {
-    title: "替换项目身份",
-    description: "先把模板名称、访问页和品牌标识换成当前项目。",
+    title: "明确业务目标",
+    description: "给出项目名称、评审对象和要验证的流程或管理问题。",
   },
   {
-    title: "沉淀菜单 PRD",
-    description: "写清模块目标、使用角色、输入输出、规则、状态和验收标准。",
+    title: "定义页面范围",
+    description: "说明使用角色、核心任务、页面字段、操作、状态和规则。",
   },
   {
-    title: "实现可评审页面",
-    description: "按 Ant Design 组件语义完成页面、导航、路由和文档映射。",
+    title: "同步 PRD 与页面",
+    description: "补齐需求说明、页面实现、菜单、文档入口和业务规则。",
   },
   {
-    title: "构建并发布",
-    description: "运行 npm run build，通过后推送到 GitHub，再连接 Vercel 预览。",
+    title: "验证并准备发布",
+    description: "运行 npm run build，通过后再准备 GitHub 与 Vercel 预览。",
   },
 ];
 
-const templateAssets: TemplateAsset[] = [
+const starterInputs: StarterInput[] = [
   {
-    name: "项目配置",
-    path: "src/app/appConfig.ts",
-    usage: "项目名称、短名称、品牌标识和访问页文案",
-    status: "已内置",
+    item: "业务目标",
+    provide: "项目名称、业务背景、评审对象",
+    example: "员工自助服务原型，给 HR 和业务主管评审，验证员工事项统一办理入口",
+    status: "必填",
   },
   {
-    name: "导航与路由",
-    path: "src/app/navigation.tsx / src/app/router.tsx",
-    usage: "左侧菜单、页面地址和路由组件",
-    status: "已内置",
+    item: "页面范围",
+    provide: "模块名称、使用角色、核心任务",
+    example: "离职审批；HRBP 处理申请、查看节点、录入交接结论",
+    status: "必填",
   },
   {
-    name: "PRD",
-    path: "docs/product",
-    usage: "菜单需求、业务规则、验收标准和实施边界",
-    status: "已内置",
+    item: "规则口径",
+    provide: "字段、操作、状态、权限、校验",
+    example: "员工、部门、离职日期；同意、驳回、转交；待处理、已完成、已驳回",
+    status: "可选",
   },
   {
-    name: "UI 规范",
-    path: "docs/ui-guidelines.md",
-    usage: "Ant Design 组件选型、页面结构、表格、表单和反馈规则",
-    status: "已内置",
+    item: "评审意见",
+    provide: "截图、问题点、期望效果",
+    example: "详情里缺少附件；审批按钮需要二次确认；列表要按部门筛选",
+    status: "可选",
   },
   {
-    name: "部署指南",
-    path: "docs/vercel-deployment.md",
-    usage: "GitHub 和 Vercel 发布配置",
-    status: "已内置",
-  },
-  {
-    name: "业务模块",
-    path: "src/features",
-    usage: "复杂业务的 api、hooks、types、mock 和 components",
-    status: "按需扩展",
+    item: "发布要求",
+    provide: "GitHub 仓库、Vercel 目标、访问码、可选域名",
+    example: "发布到现有仓库，Vercel 配置访问码，大陆境内访问使用 prototype.example.com",
+    status: "可选",
   },
 ];
 
@@ -166,18 +160,16 @@ const copyPrompt = async (prompt: string) => {
   }
 };
 
-const assetColumns: ColumnsType<TemplateAsset> = [
-  { title: "资产", dataIndex: "name", key: "name", width: 130 },
-  { title: "路径", dataIndex: "path", key: "path", width: 320 },
-  { title: "维护内容", dataIndex: "usage", key: "usage", minWidth: 360 },
+const inputColumns: ColumnsType<StarterInput> = [
+  { title: "你提供", dataIndex: "item", key: "item", width: 130 },
+  { title: "包含什么", dataIndex: "provide", key: "provide", width: 280 },
+  { title: "例子", dataIndex: "example", key: "example", minWidth: 420 },
   {
     title: "状态",
     dataIndex: "status",
     key: "status",
     width: 110,
-    render: (status: TemplateAsset["status"]) => (
-      <Tag color={status === "已内置" ? "green" : "gold"}>{status}</Tag>
-    ),
+    render: (status: StarterInput["status"]) => <Tag color={status === "必填" ? "green" : "gold"}>{status}</Tag>,
   },
 ];
 
@@ -202,7 +194,7 @@ export function HomePage() {
     <main className="page home-page">
       <PageHeader
         title="开始使用"
-        description="从项目配置、PRD、页面实现到线上评审，这里放着一套后台原型交付路径。"
+        description="告诉我业务目标、页面范围、规则口径和评审意见，我可以帮你把它变成可评审、可部署的后台原型。"
         actions={
           <Space wrap>
             <Tooltip title="复制项目初始化提示词">
@@ -217,9 +209,9 @@ export function HomePage() {
       <section className="home-hero" aria-label="产品原型模板概览">
         <div className="home-hero__content">
           <Tag color="blue">ToB 后台原型模板</Tag>
-          <h2>把业务想法变成可评审、可部署的后台页面</h2>
+          <h2>把产品方案变成可评审、可部署的后台页面</h2>
           <p>
-            适合管理后台、审批流程、配置中心、台账列表和数据维护类原型。先让 Codex 生成 PRD，再同步页面、导航、路由和文档入口。
+            适合管理后台、审批流程、配置中心、台账列表和数据维护类原型。你只要说明业务目标、页面范围和规则口径，Codex 会同步 PRD、页面、菜单和文档入口。
           </p>
           <Space wrap size={10}>
             <Button icon={<Copy size={14} />} onClick={() => copyPrompt(quickActions[1].prompt)} type="primary">
@@ -268,7 +260,7 @@ export function HomePage() {
           <Steps current={0} direction="vertical" items={deliverySteps} />
         </SectionPanel>
 
-        <SectionPanel title="内置能力">
+        <SectionPanel title="我可以帮你做什么">
           <div className="home-capability-grid">
             {capabilities.map((capability) => {
               const Icon = capability.icon;
@@ -292,8 +284,8 @@ export function HomePage() {
         </SectionPanel>
       </div>
 
-      <SectionPanel title="项目资产">
-        <Table columns={assetColumns} dataSource={templateAssets} pagination={false} rowKey="name" scroll={{ x: 920 }} />
+      <SectionPanel title="产品经理需要提供的信息">
+        <Table columns={inputColumns} dataSource={starterInputs} pagination={false} rowKey="item" scroll={{ x: 920 }} />
       </SectionPanel>
 
       <SectionPanel title="文档入口">
