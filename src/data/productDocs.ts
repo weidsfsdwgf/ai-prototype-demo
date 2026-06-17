@@ -19,6 +19,6 @@ export const productMenuDocs: ProductMenuDoc[] = [
       "docs/product/README.md",
     ],
     status: "已建立",
-    updatedAt: "2026-06-13",
+    updatedAt: "2026-06-17",
   },
 ];

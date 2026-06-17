@@ -29,14 +29,14 @@ Read only what the task needs:
 
 ## Implementation Rules
 
-- Use `references/ui-guidelines.md` and `docs/ui-guidelines.md` as the only sources for UI implementation rules. Older page rules, previous visual precedent, and `/standards` conventions are void.
-- Keep user-facing files under `docs/` aligned with the skill references when behavior changes.
+- Use `references/ui-guidelines.md` as the runtime source for UI implementation rules. `docs/ui-guidelines.md` is the user-facing review summary and must stay consistent in direction, but it is not a second detailed rulebook.
+- Keep user-facing files under `docs/` concise and aligned with the skill references when behavior changes. Avoid duplicating long internal checklists in public docs.
 - Reuse existing primitives only when they fit the real product surface and the current UI guidelines: `PageHeader`, `SectionPanel`, `TableActions`, `StatusTag`, and `TreeListLayout`. Use `MetricCard` only for decision-grade KPIs, never as a default page opener.
 - Do not add visible instructional text that describes what the page, list, filters, columns, scrolling, or buttons do when the same information belongs in the PRD or is already obvious from the UI. Avoid copy like "current list shows N items", "supports horizontal scrolling", "use filters to locate records", or generic section descriptions.
 - Do not wrap every business area in titled panels by default. A list page may place filters, toolbar, and table in one compact operational region; use a `SectionPanel` title only when it names a real business grouping users would expect.
 - Do not add metric cards above filters by default. Use `MetricCard` only when the module has decision-grade KPIs that users actively compare or act on; otherwise start with filters, toolbar, and the primary table/work area.
 - Do not copy layout, color, spacing, component choices, or copy patterns from old pages when they conflict with `references/ui-guidelines.md`.
-- Keep page spacing, radius, colors, and table behavior aligned with `docs/ui-guidelines.md`.
+- Keep page spacing, radius, colors, and table behavior aligned with `references/ui-guidelines.md`.
 - Keep route paths, menu keys, page filenames, and PRD slugs consistent.
 - For destructive or risky actions in the UI, include confirmation behavior or a clearly framed modal/drawer state.
 - Do not add unrelated refactors, new design systems, or extra documentation files.
